@@ -1,0 +1,35 @@
+# Synthetic data with random and coupling noise (Figures 4-6, Table 1)
+# Method: IDR
+experiment: syn_random_coupling_idr
+method: IDR                  # IDR or MTIDR
+seed: 222
+device: cuda
+
+data:
+  train_dir: datasets/syn/train_random_coupling   # 128 x 128 patches, keys 'noisy_block' and 'noise_block'
+  noise_source: patch          # noise sample n_e = 'noise_block' stored in each training file
+  noise_file: null
+  test_file: datasets/syn/test.mat
+  test_keys: [noisy_random_coupling]   # records to denoise
+  clean_key: clean             # clean reference, used to print the SNR
+  augment: true                # random flips / 90-degree rotations
+
+training:
+  total_epoch: 500            # K
+  warmup_epoch: 100           # K_w
+  batch_size: 16
+  num_workers: 4
+  lr: 2.0e-4                  # AdamW
+  weight_decay: 0.0
+  milestones: [100, 200, 300] # learning rate multiplied by gamma at these epochs
+  gamma: 0.8
+  noise_level: [1.0, 2.0]     # [alpha_min, alpha_max]
+  loss_type: l1               # pixel term of equation 3 (l1 or l2)
+  ssim_weight: 0.2            # lambda in equation 3
+  save_freq: 20               # save a checkpoint every N epochs
+  print_freq: 100             # print losses every N iterations
+
+# Outputs of train.py / predict.py
+output_dir: runs/syn_random_coupling_idr
+# Released pre-trained model (used by predict.py --pretrained)
+pretrained: models/syn/random_coupling/IDR.pth

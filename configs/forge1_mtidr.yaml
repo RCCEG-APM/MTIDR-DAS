@@ -1,0 +1,41 @@
+# Utah FORGE well 78B-32, record with strong signals (Figures 9-12, Table 2)
+# Method: MTIDR
+experiment: forge1_mtidr
+method: MTIDR                  # IDR or MTIDR
+seed: 222
+device: cuda
+
+data:
+  train_dir: datasets/real/forge1/train   # 782 patches (128 x 128, stride 32) of the strong-signal record, key 'noisy_block'
+  noise_source: file           # noise sample n_e = random crops from noise_file
+  noise_file: datasets/real/forge1/noise.mat   # key 'noise'
+  test_file: datasets/real/forge1/test.mat
+  test_keys: [noisy]
+  clean_key: null
+  augment: true                # random flips / 90-degree rotations
+
+training:
+  total_epoch: 400            # K
+  warmup_epoch: 100           # K_w
+  batch_size: 16
+  num_workers: 4
+  lr: 2.0e-4                  # AdamW
+  weight_decay: 0.0
+  milestones: [100, 200, 300] # learning rate multiplied by gamma at these epochs
+  gamma: 0.8
+  noise_level: [0.5, 1.0]     # [alpha_min, alpha_max]
+  loss_type: l1               # pixel term of equation 3 (l1 or l2)
+  ssim_weight: 0.2            # lambda in equation 3
+  save_freq: 20               # save a checkpoint every N epochs
+  print_freq: 100             # print losses every N iterations
+
+# MTIDR hyper-parameters (equations 7 and 12)
+mtidr:
+  ema_decay_init: 0.9         # beta_0
+  ema_decay_max: 0.99         # beta_max
+  cons_weight_max: 0.1        # w_max
+
+# Outputs of train.py / predict.py
+output_dir: runs/forge1_mtidr
+# Released pre-trained model (used by predict.py --pretrained)
+pretrained: models/real/forge1/MTIDR.pth
