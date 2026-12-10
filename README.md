@@ -62,7 +62,7 @@ Main folders:
 
 The training/testing datasets and the pre-trained models are available on Zenodo:
 
-* **Dataset & Pretrained Models (Zenodo):** [https://doi.org/10.5281/zenodo.25052925](https://doi.org/10.5281/zenodo.25052925)
+* **Dataset & Pretrained Models (Zenodo):** [https://doi.org/10.5281/zenodo.25052926](https://doi.org/10.5281/zenodo.25052926)
 
 Download `datasets.zip` and `models.zip` and unzip them in the repository root:
 
@@ -267,4 +267,4 @@ If you use the IDR baseline, please also cite:
 
 ## License
 
-The code is released under the MIT License; see the `LICENSE` file. The datasets and pre-trained models on Zenodo are released under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+The code is released under the MIT License; see the `LICENSE` file. The datasets and pre-trained models on Zenodo are released under the CC BY 4.0 license.
