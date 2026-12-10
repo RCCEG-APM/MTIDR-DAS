@@ -8,13 +8,9 @@
 
 <h1><strong>Mean-teacher-guided iterative data refinement for self-supervised distributed acoustic sensing data denoising</strong></h1>
 
-<h4>[Author 1 Name]<sup>1,2</sup>, [Author 2 Name]<sup>1,2</sup>, and [Corresponding Author Name]<sup>1,2</sup></h4>
+<h4>Anonymous authors</h4>
 
-<h4><em>1. Research Center of Computational and Exploration Geophysics, Innovation Academy for Precision Measurement Science and Technology, Chinese Academy of Sciences, Wuhan 430077, China</em></h4>
-
-<h4><em>2. State Key Laboratory of Precision Geodesy, Wuhan 430077, China</em></h4>
-
-<p><em>Corresponding author: [Corresponding Author Name] (<a href="mailto:[author@apm.ac.cn]">[author@apm.ac.cn]</a>)</em></p>
+<p><em>Author names and affiliations are withheld for double-blind review.</em></p>
 
 </div>
 
