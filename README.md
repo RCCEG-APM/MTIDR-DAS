@@ -1,7 +1,7 @@
 <!-- TODO before release: fill in the author names, e-mail, journal and citation marked with [ ]. -->
 
 <p align="center">
-  <img src="logo/logo.png" width="320" alt="RCCEG-APM Logo">
+  <img src="logo/logo.png" width="100%" alt="RCCEG-APM Logo">
 </p>
 
 <div align="center">
