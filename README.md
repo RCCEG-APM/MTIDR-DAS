@@ -241,6 +241,7 @@ Different hardware or software configurations may require minor adjustments. If 
 
 ## Citation
 
+<!--
 If you find this code or paper useful in your research, please consider citing:
 
 ```bibtex
@@ -254,6 +255,7 @@ If you find this code or paper useful in your research, please consider citing:
   publisher={[Publisher]}
 }
 ```
+-->
 
 If you use the IDR baseline, please also cite:
 
